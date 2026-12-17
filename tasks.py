@@ -16,15 +16,20 @@ def add_task(title):
 
 
 def view_tasks():
+    if not tasks:
+        print("No tasks available.")
+        return
     for task in tasks:
         print(f"ID: {task['id']}, Title: {task['title']}, Completed: {task['completed']}")  
 
 
 def complete_task(task_id):
     if task_id <= 0:
-       return f"Invalid task ID."
+       return "Invalid task ID."
     for task in tasks:
         if task["id"] == task_id:
+            if task["completed"]:
+                return f"Task {task_id} is already completed."
             task["completed"] = True
             return f"Task {task_id} completed successfully."
     return f"Task {task_id} not found."
@@ -32,7 +37,7 @@ def complete_task(task_id):
 
 def delete_task(task_id):
     if task_id <= 0:
-        return f"Invalid task ID."
+        return "Invalid task ID."
     for task in tasks:
         if task["id"] == task_id:
             tasks.remove(task)
@@ -40,10 +45,3 @@ def delete_task(task_id):
     return f"Task {task_id} not found."
 
 
-add_task("Learn Python")
-add_task("")
-add_task("    ")
-add_task("Practice APIs")
-
-
-view_tasks()
